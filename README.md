@@ -1,0 +1,35 @@
+![NeoTokyo Racer](logo.webp)
+
+# NeoTokyo Racer
+
+Jogo 3D de corrida de motos em uma Tóquio cyberpunk chuvosa, para computador e celular. Roda direto no navegador, sem instalar nada.
+
+**Jogar:** https://ricoribeirodesigner-dev.github.io/neotokyo-racer/
+
+## Controles
+
+- Computador: setas ou A e D para virar, seta para baixo ou S para frear, Espaço ou Shift para o turbo, P ou Esc para pausar, F para tela cheia
+- Celular: arraste o controle da esquerda para virar e use os botões Turbo e Freio
+
+## Rodar no computador
+
+O jogo carrega modelos, imagens e músicas por HTTP, então abrir o `index.html` com dois cliques não basta. Na pasta do projeto:
+
+```
+python3 -m http.server 8000
+```
+
+Depois abra http://localhost:8000. É preciso internet, porque a Three.js e as fontes vêm de fora.
+
+## Arquivos
+
+- `index.html`: o jogo inteiro (código, menus e estilos)
+- `kenji*`, `ryusei*`, `yuki*`: retratos, malhas 3D (`-malha.json`) e texturas (`-pele.webp`) dos pilotos
+- `abertura.mp3`, `corrida.mp3`: músicas
+- `logo.webp`: logotipo
+
+## Créditos
+
+- Corpos 3D do Kenji, do Ryūsei e da Yuki: modelo base gerado com [Meshy AI](https://www.meshy.ai), licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), adaptado para este jogo.
+- [Three.js](https://threejs.org) 0.160.0, licença MIT, carregada pelo jsDelivr.
+- Fontes Chakra Petch, Dela Gothic One e Oxanium, pelo Google Fonts.
