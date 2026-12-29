@@ -6,6 +6,8 @@ Jogo 3D de corrida de motos em uma Tóquio cyberpunk chuvosa, para computador e 
 
 **Jogar:** https://ricoribeirodesigner-dev.github.io/neotokyo-racer/
 
+Modo história em três fases: O pedágio da Delta, A boca do kaiju e Hellzilla. Também há corrida livre.
+
 ## Controles
 
 - Computador: setas ou A e D para virar, seta para baixo ou S para frear, Espaço ou Shift para o turbo, P ou Esc para pausar, F para tela cheia
