@@ -19,7 +19,7 @@ button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
 <style>
 #title{position:fixed;inset:0;background:linear-gradient(#0b0a0dcc,#0b0a0d33 34%,#0b0a0d00 62%,#0b0a0ddd)}#title.load{background:var(--blk)}
 #press{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(9vh,env(safe-area-inset-top)) 0 max(8vh,env(safe-area-inset-bottom))}
-#logo{position:relative;display:block;width:min(97vw,880px,112vh);aspect-ratio:1400/423}#logo img{display:block;width:100%;height:100%;filter:drop-shadow(0 6px 22px #000c)}
+#logo{position:relative;display:block;width:min(97vw,920px,92vh);aspect-ratio:1400/561}#logo img{display:block;width:100%;height:100%;filter:drop-shadow(0 6px 22px #000c)}
 #logo i{position:absolute;inset:0;-webkit-mask:url(logo.webp) center/100% 100% no-repeat;mask:url(logo.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,#fff0 44%,#fffc 50%,#fff0 56%) 160% 0/260% 100% no-repeat}
 #title.on #logo{animation:slam .62s linear both}#title.on #logo i{animation:glint 4.6s 1s ease-in-out infinite}
 @keyframes slam{0%,21%{transform:scale(1.02);filter:brightness(1.9) grayscale(1) contrast(7);animation-timing-function:steps(1)}22%{transform:scale(1.3) skewX(-7deg);filter:none;animation-timing-function:cubic-bezier(.1,.9,.2,1)}62%{transform:scale(.975)}80%{transform:scale(1.012)}100%{transform:none;filter:none}}
@@ -82,8 +82,8 @@ button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
 #hud:has(~#pause:not([hidden])) :is(#msg,#say){visibility:hidden}
 #end dl{display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 26px;margin:0;font-size:18px}#end dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 </style>
-<section id="title" class="load"><div id="op" aria-hidden="true"></div><div id="hit" aria-hidden="true"></div><button id="press" disabled><span id="logo"><img src="logo.webp" width="1400" height="423" alt="NeoTokyo Racer"><i></i></span><span id="go1">Carregando a cidade</span><span id="go2"></span></button><button id="tcT" class="tc" data-tc hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M4 9.5V4h5.5M14.5 4H20v5.5M20 14.5V20h-5.5M9.5 20H4v-5.5"/><path class="b" d="M9.5 4v5.5H4M20 9.5h-5.5V4M14.5 20v-5.5H20M4 14.5h5.5V20"/></svg><span>Tela cheia</span></button></section>
-<section id="menu" hidden><div class="top"><img src="logo.webp" width="1400" height="423" alt="NeoTokyo Racer"><button class="back" id="toTitle">Voltar</button></div>
+<section id="title" class="load"><div id="op" aria-hidden="true"></div><div id="hit" aria-hidden="true"></div><button id="press" disabled><span id="logo"><img src="logo.webp" width="1400" height="561" alt="NeoTokyo Racer"><i></i></span><span id="go1">Carregando a cidade</span><span id="go2"></span></button><button id="tcT" class="tc" data-tc hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M4 9.5V4h5.5M14.5 4H20v5.5M20 14.5V20h-5.5M9.5 20H4v-5.5"/><path class="b" d="M9.5 4v5.5H4M20 9.5h-5.5V4M14.5 20v-5.5H20M4 14.5h5.5V20"/></svg><span>Tela cheia</span></button></section>
+<section id="menu" hidden><div class="top"><img src="logo.webp" width="1400" height="561" alt="NeoTokyo Racer"><button class="back" id="toTitle">Voltar</button></div>
 <div class="foot"><div class="pane" data-v="main"><div class="lst" id="lsM"><button class="mi cur" id="start">Modo história<small></small></button><button class="mi" id="free">Corrida livre<small>3 distritos, 5 rivais</small></button><button class="mi" id="crewB">Pilotos<small>Fichas da turma e das gangues</small></button><button class="mi" id="optB">Opções<small>Gráficos, som e tela cheia</small></button></div>
 <div id="dif"></div><p class="note" id="dd"></p><p class="tip" id="tip"></p></div>
 <div class="pane" data-v="fase" hidden><h2>Escolha a fase</h2><div class="lst" id="lsF"></div></div>
