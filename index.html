@@ -863,7 +863,7 @@ nove:{st:{sp:1.015,hd:.95,tu:1.1,rs:.92},go:['Insira moeda. Brincadeira. Já!','
 for(const h of HEROES)Object.assign(CREW[h],HX[h]);
 const RIDER={kenji:['#cf2c24',KJ]};['yuki','goro','akemi','ryusei','nove'].forEach((k,i)=>RIDER[k]=[FREE[i][1],{...FREE[i][2],who:k}]);
 // cada combinação de piloto e moto é montada só quando aparece
-const UN=new Map;function heroUnit(h,b){const k=h+b;let u=UN.get(k);if(!u){const c=COL[b],p=RIDER[h],G=bikeGeo(c[1],p[0],{...p[1],glow:0,fin:0,shape:0,trim:0,...c[3]});u=unit(G);u.vis(false)}UN.delete(k);UN.set(k,u);if(UN.size>7)for(const[q,v]of UN)if(v!=curU&&v!=u&&!RV.some(r=>r.u==v)){real.remove(v.a);mir.remove(v.b);for(const k in v.G)!['faceM','skin','skinM'].includes(k)&&v.G[k]&&v.G[k].dispose();UN.delete(q);break}return u}
+const UN=new Map;function heroUnit(h,b){const k=h+b;let u=UN.get(k);if(!u){const c=COL[b],p=RIDER[h],G=bikeGeo(c[1],p[0],{...p[1],glow:0,fin:0,shape:0,trim:0,...c[3]});u=unit(G);u.vis(false)}UN.delete(k);UN.set(k,u);if(UN.size>7)for(const[q,v]of UN)if(v!=curU&&v!=u&&!RV.some(r=>r.u==v)){real.remove(v.a);mir.remove(v.b);for(const k in v.G)!['faceM','skin','skinM'].includes(k)&&v.G[k]?.dispose?.();UN.delete(q);break}return u}
 let hero='kenji',curU=null,ST={sp:1,ac:1,hd:1,tu:1,rs:1};const stat=(h,b)=>{const o={};for(const k of['sp','ac','hd','tu','rs'])o[k]=(HX[h].st[k]||1)*(COL[b][4][k]||1);return o};
 function setHero(h,b){hero=h;bike=b;const u=heroUnit(h,b);if(curU&&curU!=u)curU.vis(false);curU=u;u.vis(true);ST=stat(h,b)}
 const mkCrew=(L,K)=>L.map((c,i)=>({U:null,get u(){if(!this.U){this.U=unit(bikeGeo(c[0],c[1],{...c[2],who:K[i],rv:1}));this.U.vis(false)}return this.U},id:K[i],c:CREW[K[i]].k,i,hw:c[2].big?1.25:.9}));
