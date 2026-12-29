@@ -27,6 +27,7 @@ Depois abra http://localhost:8000. É preciso internet, porque a Three.js e as f
 
 - `index.html`: o jogo inteiro (código, menus e estilos)
 - `kenji*`, `ryusei*`, `yuki*`: retratos, malhas 3D (`-malha.json`) e texturas (`-pele.webp`) dos pilotos
+- `raiju-malha.json`: malha 3D da moto Raijū, em quatro níveis de detalhe
 - `abertura.mp3`, `corrida.mp3`: músicas
 - `logo.webp`: logotipo
 
