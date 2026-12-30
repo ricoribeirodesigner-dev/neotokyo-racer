@@ -10,8 +10,8 @@ Modo história em três fases: O pedágio da Delta, A boca do kaiju e Hellzilla.
 
 ## Controles
 
-- Computador: setas ou A e D para virar, seta para baixo ou S para frear, Espaço ou Shift para o turbo, P ou Esc para pausar, F para tela cheia
-- Celular: arraste o controle da esquerda para virar e use os botões Turbo e Freio
+- Computador: setas ou A e D para virar, seta para baixo ou S para frear, Espaço ou Shift para o turbo, Z para pular, X para atacar, P ou Esc para pausar, F para tela cheia
+- Celular: arraste o controle da esquerda para virar e use os botões Turbo, Freio, Pulo e Ataque
 
 ## Rodar no computador
 
@@ -26,13 +26,13 @@ Depois abra http://localhost:8000. É preciso internet, porque a Three.js e as f
 ## Arquivos
 
 - `index.html`: o jogo inteiro (código, menus e estilos)
-- `kenji*`, `ryusei*`, `yuki*`, `goro*`, `akemi*`, `kabuto*`: retratos, malhas 3D (`-malha.json`) e texturas (`-pele.webp`) dos pilotos
+- `kenji*`, `ryusei*`, `yuki*`, `goro*`, `akemi*`, `kabuto*`, `enma*`: retratos, malhas 3D (`-malha.json`) e texturas (`-pele.webp`) dos pilotos e do Enma, líder dos Oni Riders
 - `raiju-malha.json`: malha 3D da moto Raijū, em quatro níveis de detalhe
 - `abertura.mp3`, `corrida.mp3`: músicas
 - `logo.webp`: logotipo
 
 ## Créditos
 
-- Corpos 3D do Kenji, do Ryūsei, da Yuki, do Goro, da Akemi e do Kabuto Rider: modelo base gerado com [Meshy AI](https://www.meshy.ai), licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), adaptado para este jogo.
+- Corpos 3D do Kenji, do Ryūsei, da Yuki, do Goro, da Akemi, do Kabuto Rider e do Enma: modelo base gerado com [Meshy AI](https://www.meshy.ai), licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), adaptado para este jogo.
 - [Three.js](https://threejs.org) 0.160.0, licença MIT, carregada pelo jsDelivr.
 - Fontes Chakra Petch, Dela Gothic One e Oxanium, pelo Google Fonts.
