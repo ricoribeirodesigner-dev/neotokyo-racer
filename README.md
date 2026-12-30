@@ -6,7 +6,7 @@ Jogo 3D de corrida de motos em uma Tóquio cyberpunk chuvosa, para computador e 
 
 **Jogar:** https://ricoribeirodesigner-dev.github.io/neotokyo-racer/
 
-Modo história em três fases: O pedágio da Delta, A boca do kaiju e Hellzilla. Também há corrida livre em duas pistas: Neo Tóquio e Wadatsumi, uma corrida de 8,2 km pela baía em tempestade com um kaiju gigante que sai do mar.
+Modo história em três fases: O pedágio da Delta, A boca do kaiju e Hellzilla. Na fase 1, Kenji faz a entrega noturna de remédios da clínica e precisa recuperar a última caixa, roubada pela Delta, antes do amanhecer. Também há corrida livre em duas pistas: Neo Tóquio e Wadatsumi, uma corrida de 8,2 km pela baía em tempestade com um kaiju gigante que sai do mar.
 
 ## Controles
 
@@ -29,7 +29,7 @@ Depois abra http://localhost:8000. É preciso internet, porque a Three.js e as f
 - `kenji*`, `ryusei*`, `yuki*`, `goro*`, `akemi*`, `kabuto*`, `enma*`: retratos, malhas 3D (`-malha.json`) e texturas (`-pele.webp`) dos pilotos e do Enma, líder dos Oni Riders
 - `raiju-malha.json`: malha 3D da moto Raijū, em quatro níveis de detalhe; a Storm Purple é montada a partir dela, e a Jade (custom americana) e a Âmbar (offroad) são feitas em código, tudo dentro do `index.html`
 - `abertura.mp3`, `corrida.mp3`: músicas
-- `logo.webp`: logotipo
+- `logo.webp`: logotipo do jogo; o da produtora, Kaiju Games, é um SVG dentro do `index.html`
 
 ## Créditos
 
