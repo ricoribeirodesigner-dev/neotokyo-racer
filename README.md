@@ -27,7 +27,7 @@ Depois abra http://localhost:8000. É preciso internet, porque a Three.js e as f
 
 - `index.html`: o jogo inteiro (código, menus e estilos)
 - `kenji*`, `ryusei*`, `yuki*`, `goro*`, `akemi*`, `kabuto*`, `enma*`: retratos, malhas 3D (`-malha.json`) e texturas (`-pele.webp`) dos pilotos e do Enma, líder dos Oni Riders
-- `raiju-malha.json`: malha 3D da moto Raijū, em quatro níveis de detalhe
+- `raiju-malha.json`: malha 3D da moto Raijū, em quatro níveis de detalhe; a Storm Purple é montada a partir dela, dentro do `index.html`
 - `abertura.mp3`, `corrida.mp3`: músicas
 - `logo.webp`: logotipo
 
