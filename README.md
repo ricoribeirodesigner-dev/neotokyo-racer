@@ -10,7 +10,7 @@ Modo história em três fases: O pedágio da Delta, A boca do kaiju e Hellzilla.
 
 ## Controles
 
-- Computador: setas ou A e D para virar, seta para baixo ou S para frear, Espaço ou Shift para o turbo, W ou seta para cima para pular, X ou J para atacar, P ou Esc para pausar, F para tela cheia
+- Computador: setas ou A e D para virar, seta para baixo ou S para frear, Espaço ou Shift para o turbo, Z para pular, X para atacar, P ou Esc para pausar, F para tela cheia
 - Celular: arraste o controle da esquerda para virar e use os botões Turbo, Freio, Pulo e Ataque
 
 ## Rodar no computador
