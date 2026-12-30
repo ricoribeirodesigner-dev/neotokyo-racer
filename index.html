@@ -102,7 +102,60 @@ button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
 <div id="dif"></div><p class="note" id="dd"></p><p class="tip" id="tip"></p><p class="ver">Desenvolvido por Ricardo Ribeiro<b>V1.05</b></p></div>
 <div class="pane" data-v="fase" hidden><h2>Escolha a fase</h2><div class="lst" id="lsF"></div></div>
 <div class="pane" data-v="pista" hidden><h2>Escolha a pista</h2><div class="lst" id="lsP"></div></div>
-<div class="pane" data-v="op" hidden><h2>Opções</h2><div id="opts" class="pane"></div><p class="ver">Desenvolvido por Ricardo Ribeiro<b>V1.05</b></p></div></div></section>
+<div data-v="op" hidden><p id="opK" lang="ja" aria-hidden="true"></p><div id="opP" class="pane"><h2>Opções<span lang="ja" aria-hidden="true">設定</span></h2><div id="opts" class="pane"></div><p id="opD" aria-live="polite"></p><p class="ver">Desenvolvido por Ricardo Ribeiro<b>V1.05</b></p></div></div></div></section>
+<style>
+/* tela de opções: a cidade continua ao vivo do lado, para ver o efeito na hora; a cor da opção em uso (--k) comanda a tela */
+#menu.op{--k:#5ff2e6;--dot:"DotGothic16","Hiragino Sans","Noto Sans JP",sans-serif;--jp:"Dela Gothic One","Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(#0b0a0d99,#0b0a0d00 22%)}
+#menu.op .top{position:relative;z-index:2}#menu.op .top img{display:none}#menu.op .top .back{margin-left:auto}
+#menu.op .foot{position:static;max-width:none}
+#menu:not(.op) #opK{display:none}
+#opK{position:absolute;z-index:0;right:max(18px,env(safe-area-inset-right));top:76px;margin:0;writing-mode:vertical-rl;white-space:nowrap;pointer-events:none;font:400 min(21vw,calc(23vh/var(--n)))/1 var(--jp);letter-spacing:-.04em;color:var(--k);text-shadow:0 0 .22em color-mix(in srgb,var(--k) 60%,#0000),0 0 3px var(--blk)}
+#opP{position:relative;z-index:1;isolation:isolate;display:grid;gap:12px}
+/* placa preta com o corte inclinado e a faixa de néon na borda */
+#opP::before,#opP::after{content:"";position:absolute;z-index:-1;inset:-58px -80px -40px;--h:0px;background:var(--blk);clip-path:polygon(0 calc(34px + var(--h)),100% var(--h),100% 100%,0 100%)}
+#opP::before{z-index:-2;top:-64px;background:var(--k);filter:none;transition:background .2s}
+#opP h2{display:flex;align-items:baseline;gap:12px;margin:0;text-shadow:none}#opP h2 span{font:400 .84em/1 var(--dot);color:var(--k);transition:color .2s}
+#opts{gap:6px}
+.or{--s:12px;position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;background:#17141b;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--s)),calc(100% - var(--s)) 100%,0 100%);transition:background .16s,transform .16s}
+.or>i{grid-row:1/3;display:grid;place-items:center;font:400 34px/1 var(--dot);color:var(--c);background:#221d28;transition:background .16s,color .16s}
+.or>b{display:flex;align-items:baseline;gap:9px;padding-top:9px;font:800 17px/1 var(--head)}.or u{text-decoration:none}.or>b span{font:400 15px/1 var(--dot);color:#c6bcb0}
+.or .seg{grid-auto-columns:auto;background:none;box-shadow:none;gap:0;padding:4px 14px 6px 0}
+.or .seg button{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:0 4px;margin-left:-5px;white-space:nowrap}
+.or .seg button:first-child{margin-left:0}.or .seg button span{font:400 15px/1 var(--dot);color:var(--c)}
+.or .seg button::before{content:"";position:absolute;z-index:-1;inset:3px 0;background:#2d2735;clip-path:polygon(11px 0,100% 0,calc(100% - 11px) 100%,0 100%);transition:background .14s}
+.or .seg button:hover::before{background:#3e3649}
+.or .seg button[aria-checked=true]{background:none;color:var(--blk)}.or .seg button[aria-checked=true]::before{background:var(--c)}.or .seg button[aria-checked=true] span{color:inherit}
+#opts .seg button:focus-visible{outline:none}#opts .seg button:focus-visible::after{content:"";position:absolute;left:16px;right:16px;bottom:7px;height:3px;background:currentColor}
+.or .seg button.of[aria-checked=true]::before{background:var(--cream)}
+.or.cur{background:#2b2532}.or.cur .seg button[aria-checked=false]::before{background:#463c55}.or.cur>i{background:var(--c);color:var(--blk)}
+#opD{margin:0;min-height:42px;padding-left:12px;border-left:4px solid var(--k);font-size:15px;line-height:1.4;color:var(--cream);transition:border-color .2s}
+#opP .ver{margin:0;font-size:12px}
+/* entrada da tela e troca de opção: o letreiro falha como sinal ruim */
+#opP{animation:opi .34s cubic-bezier(.1,.9,.2,1) both}@keyframes opi{from{transform:translateY(60%)}}
+#opK.sw{animation:cwg .32s steps(1) both}
+@media(min-aspect-ratio:1/1){
+#menu.op{--w:max(50vw,540px);background:linear-gradient(#0b0a0d99,#0b0a0d00 22%)}
+#opP{position:absolute;z-index:1;inset:0 auto 0 0;width:var(--w);align-content:center;gap:18px;padding:0 calc(9vh + 34px) 0 var(--px)}
+#opP::before,#opP::after{inset:0;clip-path:polygon(0 0,100% 0,calc(100% - 13vh) 100%,0 100%)}#opP::before{top:0;right:-9px}
+#opP h2{font-size:clamp(30px,5.6vh,48px)}#opts{gap:8px}
+.or{grid-template-columns:74px minmax(112px,1fr) minmax(0,1.9fr);grid-template-rows:minmax(70px,10.6vh);align-items:center;column-gap:14px}.or>i{grid-row:1;align-self:stretch;font-size:46px}
+.or>b{flex-direction:column;gap:7px;padding:0;font-size:18px;white-space:nowrap}.or .seg{padding:0 16px 0 0}.or .seg{grid-auto-columns:minmax(0,1fr)}.or .seg button{min-height:56px;flex-direction:column;gap:4px;line-height:1}.or .seg button span{font-size:14px}#opts .seg button:focus-visible::after{bottom:4px;height:2px}
+.or.cur{transform:translateX(12px)}
+#opP .ver{position:absolute;inset:auto auto auto var(--px);flex-direction:row;padding:0;background:none;bottom:max(22px,env(safe-area-inset-bottom))}
+#opK{top:max(92px,13vh);right:max(40px,env(safe-area-inset-right));font-size:min(11vw,calc(66vh/var(--n)))}
+@keyframes opi{from{transform:translateX(-70%)}}
+}
+@media(min-aspect-ratio:1/1) and (max-width:900px){.or .seg button span{display:none}}
+@media(min-aspect-ratio:1/1) and (max-height:560px){
+#menu.op{--w:max(58vw,430px)}#opP{gap:8px;align-content:start;padding-top:max(12px,env(safe-area-inset-top));padding-right:62px}#opP h2{font-size:24px}#opts{gap:5px}
+.or{--s:8px;grid-template-columns:48px 96px minmax(0,1fr);grid-template-rows:minmax(48px,14.5vh);column-gap:10px}.or>i{font-size:32px}.or>b{font-size:15px;gap:4px}.or>b span{font-size:13px}.or .seg{padding-right:10px}.or .seg button{min-height:44px;font-size:15px;padding:0 4px}.or.cur{transform:translateX(6px)}
+#opD{min-height:0;font-size:14px;line-height:1.2;border-width:3px;white-space:nowrap}#opP .ver{bottom:max(8px,env(safe-area-inset-bottom))}#opK{top:62px;right:max(20px,env(safe-area-inset-right))}
+}
+@media(min-aspect-ratio:1/1) and (max-height:365px){#opD{display:none}}
+@media(min-aspect-ratio:1/1) and (min-width:1500px) and (min-height:850px){.or{grid-template-columns:96px minmax(150px,1fr) minmax(0,1.9fr);column-gap:20px}.or>i{font-size:62px}.or>b{font-size:24px}.or>b span{font-size:19px}.or .seg button{min-height:72px;font-size:21px;gap:6px}.or .seg button span{font-size:17px}#opD{font-size:19px;min-height:54px}#opP .ver{font-size:14px}}
+@media(max-aspect-ratio:1/1) and (max-height:760px){#opK{display:none}}
+@media(max-aspect-ratio:1/1) and (max-width:374px){.or .seg button span{display:none}}
+</style>
 <section id="select" hidden><div class="top"><button class="back" id="toMenu">Voltar</button><h2>Piloto e moto<small id="selM"></small></h2></div>
 <div class="foot"><div id="info"><div><h3></h3><b></b></div><div id="stats"></div></div><p id="quote" aria-live="polite"></p><div id="chs" role="radiogroup" aria-label="Piloto"></div><div id="bks" role="radiogroup" aria-label="Moto"></div><button class="go" id="race">Correr</button></div></section>
 <style>
@@ -2916,8 +2969,17 @@ const OPT=[['Dificuldade',DIF.map(d=>d.n),()=>DIF.indexOf(DF),i=>{DF=DIF[i];try{
 const radios=(el,n,pick,now)=>{el.onclick=e=>{const b=e.target.closest('[role=radio]');if(b&&b.getAttribute('aria-disabled')!='true'){pick(+b.dataset.i);sfx.ui()}};el.onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(!s)return;e.preventDefault();e.stopPropagation();let i=now();for(let k=0;k<n;k++){i=(i+s+n)%n;if(el.children[i].getAttribute('aria-disabled')!='true')break}pick(i);sfx.ui();el.children[i].focus()}},mark1=(el,i)=>[...el.children].forEach((b,j)=>{b.setAttribute('aria-checked',j==i);b.tabIndex=j==i?0:-1});
 const optH=(o,k)=>`<div class="opt"><b id="ol${k}">${o[0]}</b><div class="seg" role="radiogroup" aria-labelledby="ol${k}">${o[1].map((n,i)=>`<button role="radio" data-i="${i}">${n}</button>`).join('')}</div></div>`;
 // a dificuldade fica no menu principal; o resto vai para a tela de opções
-$('dif').innerHTML=optH(OPT[0],0);$('opts').innerHTML=OPT.slice(1).map((o,i)=>optH(o,i+1)).join('');const segs=[...$('menu').querySelectorAll('.seg')];
-function paintOpts(){segs.forEach((el,k)=>mark1(el,OPT[k][2]()));$('dd').textContent=DF.d}
+$('dif').innerHTML=optH(OPT[0],0);
+// cada opção: ideograma, cor, nome em japonês, letreiro, valores em japonês e o que cada valor faz
+const OPJ=[['画','#5ff2e6','画質','画質',['軽','自動','最高'],['Menos efeitos, para a corrida ficar lisa em aparelhos simples.','O jogo mede o seu aparelho e ajusta os efeitos sozinho.','Todos os efeitos ligados. Pede um aparelho forte.']],
+['映','#ff6ad5','フィルム','八十年代',['切','入'],['Imagem limpa, sem o tratamento de filme.','Imagem com cara de anime dos anos 80.']],
+['音','#ffd23f','音響','音響',['切','入'],['Música e efeitos em silêncio.','Música e efeitos ligados.']],
+['全','#ff4a5e','全画面','全画面',['切','入'],['O jogo fica dentro da janela.','O jogo ocupa a tela inteira.']]];
+let opR=0;$('opts').innerHTML=OPT.slice(1).map((o,i)=>{const j=OPJ[i],k=i+1;return`<div class="or" data-r="${i}" style="--c:${j[1]}"><i lang="ja" aria-hidden="true">${j[0]}</i><b><u id="ol${k}">${o[0]}</u><span lang="ja" aria-hidden="true">${j[2]}</span></b><div class="seg" role="radiogroup" aria-labelledby="ol${k}">${o[1].map((n,v)=>`<button role="radio" data-i="${v}"${j[4][v]=='切'?' class="of"':''}>${n}<span lang="ja" aria-hidden="true">${j[4][v]}</span></button>`).join('')}</div></div>`}).join('');
+function opCur(i,sw){const j=OPJ[i],K=$('opK');sw=sw||i!=opR;opR=i;[...$('opts').children].forEach((e,n)=>e.classList.toggle('cur',n==i));$('menu').style.setProperty('--k',j[1]);K.textContent=j[3];K.style.setProperty('--n',j[3].length);const d=j[5][+OPT[i+1][2]()];if($('opD').textContent!=d)$('opD').textContent=d;if(sw){K.classList.remove('sw');void K.offsetWidth;K.classList.add('sw')}}
+for(const ev of['pointerover','focusin','click'])$('opts').addEventListener(ev,e=>{const b=e.target.closest('.or');if(b&&(ev=='click'||+b.dataset.r!=opR))opCur(+b.dataset.r,ev=='click')});
+const segs=[...$('menu').querySelectorAll('.seg')];
+function paintOpts(){segs.forEach((el,k)=>mark1(el,OPT[k][2]()));$('dd').textContent=DF.d;opCur(opR)}
 segs.forEach((el,k)=>radios(el,OPT[k][1].length,i=>{OPT[k][3](i);paintOpts()},OPT[k][2]));const setDif=i=>{OPT[0][3](i);paintOpts()};setPh(ph);
 // listas: a faixa vermelha segue o mouse, o foco do teclado e o último item usado
 const cur1=b=>{for(const x of b.parentNode.children)x.classList.toggle('cur',x==b)},visible=e=>!!e&&e.offsetParent!==null,curOf=S=>[...S.querySelectorAll('.mi.cur')].find(visible);
@@ -2932,7 +2994,7 @@ async function goFree(){if(pis==2&&!okU){$('race').textContent='Carregando a ba�
 // telas do menu: principal, fases e opções
 let mv='main';
 function paintPh(){let done=0;try{done=+localStorage.kaidoFase||0}catch(e){}$('lsF').innerHTML=PHS.map(([n,b],i)=>{const t=getR('kaidoF'+(i+1));return`<button class="mi ph${ph==i+1?' cur':''}" data-p="${i+1}">${CREW[b].s}<span>${n}<small>Fase ${i+1}, contra ${CREW[b].n}</small><small>${t?'Melhor tempo no '+DF.n.toLowerCase()+': '+fmt(t):done>i?'Concluída':'Ainda não concluída'}</small></span></button>`}).join('')}
-function view(v,foc){const from=mv;mv=v;if(v=='fase')paintPh();if(v=='pista')paintPi();for(const e of $('menu').querySelectorAll('[data-v]'))e.hidden=e.dataset.v!=v;const l=$('menu').querySelector(`[data-v=${v}] .lst`);if(l){l.classList.remove('in');void l.offsetWidth;l.classList.add('in')}if(foc)(v=='main'?$(from=='op'?'optB':from=='pista'?'free':'start'):v=='op'?$('opts').querySelector('[aria-checked=true]'):curOf($('menu'))).focus()}
+function view(v,foc){const from=mv;mv=v;$('menu').classList.toggle('op',v=='op');if(v=='op')opCur(0);if(v=='fase')paintPh();if(v=='pista')paintPi();for(const e of $('menu').querySelectorAll('[data-v]'))e.hidden=e.dataset.v!=v;const l=$('menu').querySelector(`[data-v=${v}] .lst`);if(l){l.classList.remove('in');void l.offsetWidth;l.classList.add('in')}if(foc)(v=='main'?$(from=='op'?'optB':from=='pista'?'free':'start'):v=='op'?$('opts').querySelector('[aria-checked=true]'):curOf($('menu'))).focus()}
 $('lsF').onclick=e=>{const b=e.target.closest('.ph');if(!b||wT)return;audio();sfx.ok();setPh(+b.dataset.p);wipe(()=>enter('story'))};
 $('optB').onclick=()=>{audio();sfx.ui();view('op',1)};
 function setMute(m){mute=!!m;$('snd').style.opacity=mute?.35:1;if(master)master.gain.value=mute?0:VOL;paintOpts()}
