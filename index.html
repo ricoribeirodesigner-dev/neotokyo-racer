@@ -952,7 +952,7 @@ const lock=(p,w,c,f=.5)=>Q.add(tube(p,[w*.8,w,w*.62,.002],{flat:f,seg:6,n:7,cap:
 const wave=(g,c,z0)=>cloth(g,c.isColor?c:C(c),{},z0);
 const band=(x,y,z,w,l,c,rx=-.12)=>{const g=new T.PlaneGeometry(w,l,2,14),a=g.attributes.position;for(let i=0;i<a.count;i++){const u=(a.getY(i)+l/2)/l;a.setX(i,a.getX(i)*(1+.25*u));a.setZ(i,Math.abs(a.getX(i))*.25+(u>.95?Math.sin(a.getX(i)*90)*.03:0))}g.rotateX(-Math.PI/2);g.translate(0,0,l/2);cloth(g,C(c),{p:[x,y,z],r:[rx,0,.25*Math.sign(x)]},z)},tail=(x,y,z,r0,l,c,rx=.18)=>{const g=new T.CylinderGeometry(r0*.25,r0,l,8,12);g.rotateX(Math.PI/2);g.translate(0,0,l/2);cloth(g,C(c),{p:[x,y,z],r:[rx,0,0]},z)};
 const glowL=(a,k,c)=>{for(let i=0;i<a.length-1;i++)E.limb(a[i],a[i+1],k,c)},vis=(c,yaw,p1,p0,k)=>E.add(patch(yaw,p1,p0,k,sl),C(c,2.2));
-const H={kenji(){if(mk){band(-.075,1.50,-.12,.15,1.4,'#ecdcb4',-.02);band(-.02,1.495,-.12,.12,1.05,'#d6c599',-.16);return}const K0=C('#1b1720'),W=C('#f1e8dc');hd(o.skin);cap('#1b1720',.6);
+const H={kenji(){if(mk){band(-.085,1.512,-.085,.15,1.2,'#e6d9b2',-.02);band(-.035,1.507,-.085,.12,.9,'#cbbb90',-.16);return}const K0=C('#1b1720'),W=C('#f1e8dc');hd(o.skin);cap('#1b1720',.6);
 // tufos largos penteados para trás, uma mecha branca caída sobre os óculos
 const spike=(p,w,c)=>Q.add(tube(p,[w*.9,w,w*.6,.001],{flat:.55,seg:6,n:6,cap:0}),c);
 for(let i=0;i<30;i++){const y=1-i/29*1.38,a=i*2.4+.5,q=Math.sqrt(Math.max(0,1-y*y)),x=Math.cos(a)*q,z=Math.sin(a)*q;if(z<-.3&&y<.62||z<.12&&y<-.1)continue;const p=skull(x,y,z,.97),L=.125+((i*7)%4)*.022+(y>.3?.02:0),e=V3([x*1.35,y*.8+.06,z*.9+.42]).normalize();spike([p,[p[0]+e.x*L*.5,p[1]+e.y*L*.5+.016,p[2]+e.z*L*.45],[p[0]+e.x*L*1.02,p[1]+e.y*L*.92-.004,p[2]+e.z*L*1.08]],.07,K0)}
