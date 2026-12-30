@@ -6,7 +6,7 @@ Jogo 3D de corrida de motos em uma Tóquio cyberpunk chuvosa, para computador e 
 
 **Jogar:** https://ricoribeirodesigner-dev.github.io/neotokyo-racer/
 
-Modo história em três fases: O pedágio da Delta, A boca do kaiju e Hellzilla. Também há corrida livre.
+Modo história em três fases: O pedágio da Delta, A boca do kaiju e Hellzilla. Também há corrida livre em duas pistas: Neo Tóquio e Wadatsumi, uma corrida de 8,2 km pela baía em tempestade com um kaiju gigante que sai do mar.
 
 ## Controles
 
