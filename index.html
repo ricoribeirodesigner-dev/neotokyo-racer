@@ -3,7 +3,7 @@
 <title>NeoTokyo Racer</title>
 <meta name="claude:search" content="NeoTokyo Racer, jogo 3D de corrida de motos em uma Tóquio cyberpunk chuvosa. No modo história, Kenji enfrenta a gangue Delta e seu líder, o Android 009K, com introdução e diálogos em cena; na fase 2, a gangue CyberSkull toma uma Akihabara futurista com rampas, duas rotas e a boca de um kaiju como chegada; na fase 3, os Oni Riders cultuam Hellzilla, um kaiju colossal, em uma Shinjuku devastada em verde neon, com prédios que desabam, ondas de energia e duelo com o líder Enma. Visual de anime dos anos 80 e três níveis de dificuldade. Também há corrida livre contra cinco rivais em duas pistas: três distritos de Tóquio e Wadatsumi, uma corrida pela baía em tempestade com um kaiju gigante que sai do mar, com trânsito, turbo, um kaiju holográfico em um telão gigante, bloom e motion blur. Tela de abertura com logo e aperte start, menu em lista com faixa vermelha, seleção de fase, opções e escolha entre seis pilotos e quatro motos. Arcade em Three.js, toque ou teclado.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Dela+Gothic+One&family=Oxanium:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Dela+Gothic+One&family=DotGothic16&family=Oxanium:wght@800&display=swap">
 <style>
 body.tox{--ice:#39ff14}body.tox #tb{background:#39ff144d}:root{color-scheme:dark;--ink:#fff3ea;--hot:#e3221c;--cream:#f5ebdb;--steel:#8b9097;--blk:#0b0a0d;--head:'Oxanium','Dela Gothic One','Chakra Petch',sans-serif;--ice:#5ff2e6;--deep:#12060f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -84,7 +84,7 @@ button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
 </style>
 <section id="title" class="load"><div id="op" aria-hidden="true"></div><div id="hit" aria-hidden="true"></div><button id="press" disabled><span id="logo"><img src="logo.webp" width="1400" height="561" alt="NeoTokyo Racer"><i></i></span><span id="go1">Carregando a cidade</span><span id="go2"></span></button><button id="tcT" class="tc" data-tc hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M4 9.5V4h5.5M14.5 4H20v5.5M20 14.5V20h-5.5M9.5 20H4v-5.5"/><path class="b" d="M9.5 4v5.5H4M20 9.5h-5.5V4M14.5 20v-5.5H20M4 14.5h5.5V20"/></svg><span>Tela cheia</span></button></section>
 <section id="menu" hidden><div class="top"><img src="logo.webp" width="1400" height="561" alt="NeoTokyo Racer"><button class="back" id="toTitle">Voltar</button></div>
-<div class="foot"><div class="pane" data-v="main"><div class="lst" id="lsM"><button class="mi cur" id="start">Modo história<small></small></button><button class="mi" id="free">Corrida livre<small>2 pistas, 5 rivais</small></button><button class="mi" id="crewB">Pilotos<small>Fichas da turma e das gangues</small></button><button class="mi" id="optB">Opções<small>Gráficos, som e tela cheia</small></button></div>
+<div class="foot"><div class="pane" data-v="main"><div class="lst" id="lsM"><button class="mi cur" id="start">Modo história<small></small></button><button class="mi" id="free">Corrida livre<small>2 pistas, 5 rivais</small></button><button class="mi" id="crewB">Pilotos<small>A história de cada um dos seis</small></button><button class="mi" id="optB">Opções<small>Gráficos, som e tela cheia</small></button></div>
 <div id="dif"></div><p class="note" id="dd"></p><p class="tip" id="tip"></p></div>
 <div class="pane" data-v="fase" hidden><h2>Escolha a fase</h2><div class="lst" id="lsF"></div></div>
 <div class="pane" data-v="pista" hidden><h2>Escolha a pista</h2><div class="lst" id="lsP"></div></div>
@@ -92,19 +92,62 @@ button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
 <section id="select" hidden><div class="top"><button class="back" id="toMenu">Voltar</button><h2>Piloto e moto<small id="selM"></small></h2></div>
 <div class="foot"><div id="info"><div><h3></h3><b></b></div><div id="stats"></div></div><p id="quote" aria-live="polite"></p><div id="chs" role="radiogroup" aria-label="Piloto"></div><div id="bks" role="radiogroup" aria-label="Moto"></div><button class="go" id="race">Correr</button></div></section>
 <style>
-#crew{position:fixed;inset:0;background:var(--blk);overflow-y:auto;touch-action:pan-y;padding:max(22px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
-#crew>*{max-width:1040px;margin-inline:auto}#crew header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}#crew h2{font:800 34px/1 var(--head);margin:0}
-#crew .cred{margin:26px auto 0;font-size:14px;opacity:.8}#crew h2.g{margin:30px auto 16px}
-.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
-.list article{display:grid;grid-template-columns:118px minmax(0,1fr);background:#1d1a20}.list .star{grid-column:1/-1;grid-template-columns:minmax(0,380px) minmax(0,1fr)}.list .full{aspect-ratio:3/4;height:auto}.list .star div{align-self:end;padding:20px}.list .star h3{font-size:40px}@media(max-width:600px){.list .star{grid-template-columns:minmax(0,1fr)}.list .full{aspect-ratio:9/10;object-position:50% 0}}
+/* tela de pilotos: a cor do piloto escolhido (--k) comanda a tela inteira */
+#crew{--k:#ff4a5e;--px:max(18px,env(safe-area-inset-left));--pr:max(18px,env(safe-area-inset-right));--dot:"DotGothic16","Hiragino Sans","Noto Sans JP",sans-serif;--jp:"Dela Gothic One","Hiragino Sans","Noto Sans JP",sans-serif;position:fixed;inset:0;background:var(--blk);overflow:hidden auto;touch-action:pan-y;display:flex;flex-direction:column}
+#crew header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) var(--pr) 8px var(--px)}
+#crew h2{display:flex;align-items:baseline;gap:12px;font:800 25px/1 var(--head);margin:0}#crew h2 span{font:400 22px/1 var(--dot);color:var(--k)}
+#cwL{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:6px var(--pr) 8px var(--px);background:var(--blk)}
+#cwL button{--k:inherit;position:relative;display:block;min-width:0;min-height:0;padding:0;text-align:left;background:#1a171d;color:var(--cream);overflow:hidden;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+#cwL img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:grayscale(1) brightness(.55);transition:filter .15s}#cwL button:hover img{filter:grayscale(.3) brightness(.85)}
+#cwL i{display:grid;place-items:center;height:26px;font:400 21px/1 var(--dot);color:var(--c);transition:background .15s,color .15s}#cwL span{display:none}
+#cwL button[aria-checked=true] img{filter:none}#cwL button[aria-checked=true] i{background:var(--c);color:var(--blk)}
+#crew :is(#cwL,#cwB) button:focus-visible{outline:3px solid var(--ice);outline-offset:-3px}
+#cwA{position:relative;flex:none;height:min(98vw,50vh);overflow:hidden;background:#141117}
+#cwA img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 4%}
+#cwA::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(#0000 0 2px,#0b0a0d40 2px 3px),linear-gradient(#0b0a0d00 45%,var(--blk))}
+#cwA b{position:absolute;z-index:2;right:var(--pr);top:14px;writing-mode:vertical-rl;white-space:nowrap;font:400 min(17vw,calc(42vh/var(--n)))/1 var(--jp);letter-spacing:-.05em;color:var(--k);filter:drop-shadow(0 0 5px var(--blk)) drop-shadow(0 0 2px var(--blk))}
+#cwD{position:relative;z-index:2;padding:0 var(--pr) 24px var(--px);margin-top:-92px}
+#cwD .al{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;font-size:16px;text-shadow:0 1px 4px #000}#cwD .al span{font:400 18px/1 var(--dot);background:var(--k);color:var(--blk);padding:5px 9px;text-shadow:none}
+#cwD h3{font:800 clamp(38px,12.5vw,60px)/1 var(--head);margin:8px 0 0;color:var(--cream);white-space:nowrap;text-shadow:0 2px 10px #000}
+#cwD .ja{font:400 17px/1.45 var(--dot);color:var(--k);margin:10px 0 0;text-wrap:balance}
+#cwB{display:flex;gap:4px;margin:16px 0 14px;border-bottom:3px solid var(--k)}#cwB button{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 12px;font-size:16px;color:var(--cream);background:#1f1b23;clip-path:polygon(11px 0,100% 0,100% 100%,0 100%,0 11px)}#cwB span{font:400 16px/1 var(--dot)}
+#cwB button[aria-selected=true]{background:var(--k);color:var(--blk)}
+#cwD .st p{margin:0 0 12px;font-size:16px;line-height:1.5;max-width:62ch;text-wrap:pretty}
+#cwD .qt{margin:16px 0 0;font-weight:700;font-size:17px;line-height:1.3}#cwD .qt span{display:block;font:400 24px/1.4 var(--dot);color:var(--k)}
+#cwD dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:0 0 18px}#cwD dt{font-size:14px;color:#c6bcb0}#cwD dt span,#cwD .bar small{font:400 14px/1 var(--dot);color:var(--k);margin-left:7px}#cwD dd{margin:2px 0 0;font-weight:700;font-size:17px;line-height:1.25}#cwD dd span{display:block;font:400 15px/1.3 var(--dot);color:#c6bcb0}
+#cwD .bar{display:grid;grid-template-columns:148px minmax(0,1fr);align-items:center;gap:10px;font-size:15px;margin-top:7px}#cwD .bar i{height:12px;background:linear-gradient(90deg,var(--k) var(--v),#ffffff24 var(--v));-webkit-mask:repeating-linear-gradient(100deg,#000 0 calc(10% - 3px),#0000 calc(10% - 3px) 10%);mask:repeating-linear-gradient(100deg,#000 0 calc(10% - 3px),#0000 calc(10% - 3px) 10%)}
+#cwD .how{margin:16px 0 0;font-size:16px;line-height:1.45}#cwD .cred{margin:20px 0 0;font-size:13px;line-height:1.4;color:#a89f95}
+#cwT{position:sticky;bottom:0;z-index:3;flex:none;margin-top:auto;overflow:hidden;white-space:nowrap;background:var(--k);color:var(--blk);font:400 16px/1 var(--dot);padding:6px 0 max(6px,env(safe-area-inset-bottom))}#cwT p{display:inline-block;margin:0;animation:cwt 26s linear infinite}@keyframes cwt{to{transform:translateX(-50%)}}
+/* troca de piloto: a imagem entra em fatias, como sinal ruim */
+#crew.sw #cwA img{animation:cwg .34s steps(1) both}#crew.sw #cwA b{animation:cwk .4s cubic-bezier(.1,.8,.2,1) both}#crew.sw .bar i{animation:cwb .5s cubic-bezier(.1,.8,.2,1) both}
+@keyframes cwg{0%{clip-path:inset(0 0 78% 0);transform:translateX(-7%);filter:contrast(2.4) saturate(0)}25%{clip-path:inset(42% 0 21% 0);transform:translateX(6%);filter:contrast(1.8) hue-rotate(80deg)}50%{clip-path:inset(12% 0 38% 0);transform:translateX(-3%)}75%{clip-path:inset(0 0 9% 0);transform:translateX(1.5%)}100%{clip-path:none;transform:none}}
+@keyframes cwk{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}@keyframes cwb{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(min-aspect-ratio:1/1){
+#crew{--aw:min(75vh,43vw);display:grid;grid-template:auto minmax(0,1fr) auto/clamp(262px,21.5vw,330px) minmax(0,1fr) var(--aw);overflow:hidden}
+#crew header{grid-area:1/1/2/3;padding:max(24px,env(safe-area-inset-top)) 0 18px var(--px)}#crew h2{font-size:32px}#crew h2 span{font-size:28px}#crew{--px:max(40px,env(safe-area-inset-left))}
+#cwL{grid-area:2/1;position:static;display:grid;grid-template:repeat(6,minmax(0,1fr))/1fr;gap:6px;padding:0 0 22px var(--px);max-height:620px}
+#cwL button{display:grid;grid-template-columns:minmax(0,68px) 40px minmax(0,1fr);align-items:stretch;transition:transform .16s}#cwL img{height:100%;width:100%;aspect-ratio:auto;min-height:0}#cwL i{height:auto;font-size:32px}
+#cwL span{display:grid;align-content:center;gap:4px;padding-left:10px;white-space:nowrap;font:800 16px/1 var(--head)}#cwL small{font:400 14px/1 var(--dot);color:#c6bcb0}#cwL button[aria-checked=true]{transform:translateX(12px);background:#2b2630}
+#cwA{grid-area:1/3/3/4;height:auto;margin-left:-70px;clip-path:polygon(96px 0,100% 0,100% 100%,0 100%);background:var(--k)}#cwA img{position:absolute;inset:0;clip-path:polygon(104px 0,100% 0,100% 100%,8px 100%);object-position:50% 20%}#cwA::before{background:repeating-linear-gradient(#0000 0 2px,#0b0a0d33 2px 3px)}
+#cwA b{right:max(20px,env(safe-area-inset-right));top:20px;font-size:min(11vh,calc(66vh/var(--n)))}
+@keyframes cwg{0%{opacity:.2;transform:translateX(-5%);filter:contrast(2.4) saturate(0)}25%{opacity:1;transform:translateX(4%);filter:contrast(1.8) hue-rotate(80deg)}50%{transform:translateX(-2%);filter:none}75%{transform:translateX(1%)}100%{transform:none}}
+#cwD{grid-area:2/2;margin:0;padding:0 62px 20px 34px;overflow-y:auto;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--k) #0000}#cwD>*{max-width:600px}#cwD h3{font-size:clamp(40px,5.2vw,84px)}#cwD h3.lg{font-size:clamp(32px,3.9vw,66px)}#cwD .ja{font-size:19px}#cwB button{flex:none;padding:0 20px}
+#cwT{grid-area:3/1/4/4;position:static}}
+@media(min-aspect-ratio:1/1) and (max-height:560px){
+#crew{--px:max(16px,env(safe-area-inset-left));grid-template-columns:calc(var(--px) + 104px) minmax(0,1fr) var(--aw)}#crew header{padding:max(8px,env(safe-area-inset-top)) 0 6px var(--px)}#crew h2{font-size:22px}#crew h2 span{font-size:20px}#cwL{gap:3px;padding-bottom:8px}#cwL button{grid-template-columns:52px 1fr}#cwL span{display:none}#cwL i{font-size:26px}#cwL button[aria-checked=true]{transform:translateX(6px)}
+#cwD{padding:0 34px 12px 22px}#cwD :is(h3,h3.lg){font-size:34px;margin-top:5px}#cwD .ja{font-size:16px;margin-top:6px}#cwB{margin:8px 0 10px}#cwB button{padding:0 14px}#cwA{margin-left:-30px;clip-path:polygon(50px 0,100% 0,100% 100%,0 100%)}#cwA img{clip-path:polygon(55px 0,100% 0,100% 100%,5px 100%)}#cwT{display:none}}
+@media(min-aspect-ratio:1/1) and (min-height:860px){#cwL{max-height:none}#cwL button{grid-template-columns:minmax(0,108px) 52px minmax(0,1fr)}#cwL i{font-size:40px}#cwD>*{max-width:680px}#cwD .ja{font-size:24px}#cwB{margin:28px 0 24px}#cwB button{font-size:19px;min-height:54px}#cwB span{font-size:19px}#cwD .st p{font-size:20px;line-height:1.6;margin-bottom:20px}#cwD .qt span{font-size:32px}#cwD dl{gap:22px 24px;margin-bottom:32px}#cwD dd{font-size:21px}#cwD dd span{font-size:18px}#cwD .bar{font-size:18px;grid-template-columns:190px minmax(0,1fr);margin-top:13px}#cwD .bar i{height:16px}#cwD .how{font-size:19px;margin-top:26px}#cwT{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#cwT p{animation:none}}
 #end.art{justify-content:flex-end;background:linear-gradient(#0b0a0d00 20%,#0b0a0dd9 58%,#0b0a0d),#0b0a0d var(--art) 50% 0/cover no-repeat}@media(min-width:800px){#end.art{justify-content:center;background:linear-gradient(90deg,#0b0a0d 48%,#0b0a0d00 78%),#0b0a0d var(--art) 100% 0/auto 135% no-repeat}}
-.list :is(svg,img){width:100%;height:100%;min-height:150px;object-fit:cover;display:block}.list div{padding:12px 14px 14px}.list h3{font:800 23px/1.1 var(--head);margin:0;color:var(--k)}.list p{margin:6px 0 0;font-size:15px;line-height:1.35}
 #say{left:max(14px,env(safe-area-inset-left));top:calc(94px + max(14px,env(safe-area-inset-top)));display:flex;align-items:stretch;max-width:min(350px,calc(100vw - 28px));background:#0b0a0de0;opacity:0;transform:translateX(-24px);transition:opacity .18s,transform .18s;text-shadow:none}#say.on{opacity:1;transform:none}
 #say :is(svg,img){width:66px;height:66px;flex:none}#say p{margin:0;padding:8px 12px;font-size:15px;line-height:1.25}#say b{display:block;color:var(--k)}
 .tag{left:0;top:0;font-size:14px;font-weight:700;color:var(--k);white-space:nowrap;will-change:transform}
 #who{display:flex;gap:14px;align-items:center;max-width:460px}#who :is(svg,img){width:104px;height:104px;flex:none}#who p{margin:0;font-size:17px}#who b{display:block;color:var(--k)}
 </style>
-<section id="crew" hidden><header><h2>Pilotos</h2><button class="back" id="crewX">Voltar</button></header><div id="list" class="list"></div><h2 class="g">Gangue Delta</h2><div id="gang" class="list"></div><h2 class="g">Gangue CyberSkull</h2><div id="gang2" class="list"></div><h2 class="g">Oni Riders</h2><div id="gang3" class="list"></div><p class="cred">Corpos 3D do Kenji, do Ryūsei, da Yuki, do Goro, da Akemi, do Kabuto Rider e do Enma: modelo base gerado com Meshy AI, licença CC BY 4.0, adaptado para este jogo.</p></section>
+<section id="crew" hidden aria-labelledby="cwH"><header><h2 id="cwH">Pilotos<span lang="ja">選手名鑑</span></h2><button class="back" id="crewX">Voltar</button></header>
+<div id="cwL" role="radiogroup" aria-label="Piloto"></div><div id="cwA"><img alt="" width="900" height="1200"><b lang="ja" aria-hidden="true"></b></div>
+<article id="cwD"><p class="al"><span lang="ja"></span><b></b></p><h3></h3><p class="ja" lang="ja"></p><div id="cwB" role="tablist" aria-label="Ficha do piloto"><button role="tab" id="cwt0" aria-controls="cwp0">História<span lang="ja">物語</span></button><button role="tab" id="cwt1" aria-controls="cwp1">Dados<span lang="ja">性能</span></button></div><div class="st" id="cwp0" role="tabpanel" aria-labelledby="cwt0"></div><div id="cwp1" role="tabpanel" aria-labelledby="cwt1" hidden></div></article>
+<div id="cwT" lang="ja" aria-hidden="true"><p></p></div></section>
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 0 10px #000,0 1px 3px #000}
 #hud>*{position:absolute}
@@ -647,7 +690,6 @@ kiba:{n:'Kiba',ap:'Mordida',k:'#d6ff7a',hz:77,gang:3,bio:'Tatuou uma escama para
 uroko:{n:'Uroko',ap:'Escama',k:'#19d36b',hz:50,gang:3,bio:'Costurou placas de kaiju na jaqueta. Diz que elas ainda respiram.',how:'Gruda na sua linha e espera o erro.',s:omk('#19d36b','<path d="M66 40q8 10 16 0t16 0 16 0 16 0M62 52q8 10 16 0t16 0 16 0 16 0 12 0" fill="none" stroke="#19d36b" stroke-width="3"/><path d="M54 110q8 8 14 0M146 110q-8 8-14 0" fill="none" stroke="#19d36b" stroke-width="3"/>','#0e1f17','#07110c'),pass:['A pele dele me protege.'],lost:['Escorregadio...'],atk:['Sente a escama!']},
 doku:{n:'Doku',ap:'Veneno',k:'#7cfc00',hz:84,gang:3,bio:'Bebe a água da cratera e jura que faz bem para a pele.',how:'A mais veloz do culto depois do líder.',s:omk('#7cfc00','<path d="M80 122h40v26q-20 10-40 0z" fill="#1c2a18"/><circle cx="88" cy="136" r="8" fill="#7cfc00"/><circle cx="112" cy="136" r="8" fill="#7cfc00"/><path d="M76 140Q40 150 46 200M124 140Q160 150 154 200" fill="none" stroke="#1c2a18" stroke-width="10"/>'),pass:['Respira fundo!'],lost:['Tosse, tosse!'],atk:['Um gole?']}});
 const SKK=['kuro','mandi','presa','verte','estat'];
-for(const[id,g]of[['list',0],['gang',1],['gang2',2],['gang3',3]])$(id).innerHTML=Object.values(CREW).filter(c=>(c.gang||0)==g).sort((a,b)=>!!b.full-!!a.full).map(c=>`<article${c.full||c==CREW.k009||c==CREW.kuro||c==CREW.enma?' class="star"':''} style="--k:${c.k}">${c.full||c.s}<div><h3>${c.n}</h3><b>${c.ap}</b><p>${c.bio}</p><p>${c.how}</p></div></article>`).join('');
 let sayT=0,sayQ=0;function say(id,l,force){if(!l||(sayQ>0&&!force))return;if(Array.isArray(l))l=l[Math.random()*l.length|0];const c=CREW[id],e=$('say');if(!story)l=id==hero?l.replace('Raijū',COL[bike][0]):l.replace('Kenji',CREW[hero].n);e.style.setProperty('--k',c.k);e.innerHTML=c.s+`<p><b>${c.n}</b>${l}</p>`;e.classList.add('on');sayT=2.7;sayQ=3.9;sfx.talk(c.hz)}
 
 /* ---------- motos e carros ---------- */
@@ -2235,7 +2277,45 @@ $('press').onclick=press;$('toTitle').onclick=()=>{sfx.ui();mv=='main'?wipe(titl
 {const s=$('select');let x=null;s.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x=e.clientX;sel.drag=1;s.setPointerCapture(e.pointerId)});s.addEventListener('pointermove',e=>{if(x!=null){sel.a-=(e.clientX-x)*.011;x=e.clientX}});const u=()=>{x=null;sel.drag=0};s.addEventListener('pointerup',u);s.addEventListener('pointercancel',u)}
 $('tip').textContent=TOUCH?'Arraste à esquerda para virar. Passe raspando nos carros para encher o turbo.':'Setas ou A e D viram, espaço é turbo, S freia, F abre em tela cheia. Passe raspando nos carros para encher o turbo.';
 $('start').onclick=()=>{audio();sfx.ui();view('fase',1)};$('free').onclick=()=>{audio();sfx.ui();view('pista',1)};$('race').onclick=()=>{audio();sfx.ok();wipe(()=>{if(sel.m=='story')return playStory();goFree()})};$('again').onclick=()=>{const nx=/fase (\d)$/.exec($('again').textContent);if(nx){setPh(+nx[1]);wipe(()=>enter('story'))}else start()};$('menuB').onclick=()=>wipe(()=>enter(story?'story':'free'));$('menuM').onclick=$('quit').onclick=()=>wipe(home);
-$('crewB').onclick=()=>{$('crew').hidden=false;$('crewX').focus()};$('crewX').onclick=()=>{$('crew').hidden=true;$('crewB').focus()};
+/* ---------- tela de pilotos ---------- */
+// g: kanji do piloto, kn: nome, aj: apelido, ja: chamada, h: história, q: lema, d: idade, ofício, base e tipo sanguíneo, tk: letreiro
+const DOS={
+kenji:{g:'雷',kn:'ケンジ',aj:'赤い稲妻',ja:'診療所の灯を守るため、今夜も走る。',
+h:['Kenji apareceu na porta da clínica aos nove anos, com febre e sem sobrenome. A doutora cuidou dele e nunca mandou a conta. Hoje ele mora no andar de cima e entrega remédios de madrugada, quando ninguém mais tem coragem de sair.','Comprou a Raijū fiado e ainda deve quase tudo. Na noite em que a gangue Delta levou a carga da clínica, ele podia ter voltado para casa. Ligou a moto e foi buscar.'],
+q:['届け先があるなら、走る。','Se tem endereço, eu corro.'],d:[['21 anos','二十一歳'],['Entregador noturno','夜間配達人'],['Em cima da clínica','診療所の二階'],['O','O型']],tk:'深夜配達 受付中 ◆ 診療所 今夜も営業 ◆ 薬 強奪事件 続報 ◆ '},
+yuki:{g:'霜',kn:'ユキ',aj:'霜',ja:'カーブは、メスで切るように。',
+h:['Yuki era a melhor cirurgiã de próteses de Tóquio. Um dia reconheceu a própria sutura no braço de um CyberSkull: o hospital vendia as peças dela para as gangues. Pediu demissão na mesma hora e levou só o jaleco.','Agora opera de graça quem não pode pagar e corre à noite para bancar o material. Dizem que os primeiros ossos de aço de Kurogane são obra dela. Yuki não confirma. Também não dorme bem.'],
+q:['誤差はゼロ。','Margem de erro: zero.'],d:[['32 anos','三十二歳'],['Cirurgiã de próteses','義肢外科医'],['Shinagawa','品川'],['A','A型']],tk:'義肢手術 無料相談 ◆ 夜間のみ ◆ 品川 地下診療室 ◆ '},
+goro:{g:'壁',kn:'ゴロー',aj:'鉄壁',ja:'新宿の屋台を背負う、笑う壁。',
+h:['Goro estava a um torneio de virar yokozuna quando o joelho cedeu. Trocou o ringue de sumô por uma barraca de lámen em Shinjuku e descobriu que gostava mais de alimentar gente do que de derrubar.','Na noite em que Hellzilla subiu pelos trilhos, carregou a barraca nas costas e voltou duas vezes para buscar os vizinhos. Reabriu no dia seguinte, em uma rua ainda de pé. Corre para comprar uma panela nova, porque a antiga virou escudo.'],
+q:['腹が減っては走れん!','De barriga vazia ninguém corre!'],d:[['41 anos','四十一歳'],['Cozinheiro de lámen','ラーメン屋'],['Shinjuku','新宿'],['O','O型']],tk:'ゴローのラーメン 営業再開 ◆ 新宿 ◆ 大盛無料 ◆ 元力士の味 ◆ '},
+akemi:{g:'蜂',kn:'アケミ',aj:'雀蜂',ja:'歌うように走り、走るように歌う。',
+h:['Akemi canta na Suzumebachi, a banda mais barulhenta de Akihabara. O porão onde tocavam virou depósito da CyberSkull. No dia do despejo, ela ligou os amplificadores na rua e só parou quando a polícia chegou. Foi a primeira das dezoito multas daquela semana.','Sem palco, fez da moto um. Corre para pagar as multas, o que só rende mais multas. O próximo show já está marcado, no mesmo porão. Falta avisar a gangue.'],
+q:['静かな夜は大嫌い。','Eu odeio noite quieta.'],d:[['23 anos','二十三歳'],['Vocalista punk','パンク歌手'],['Akihabara','秋葉原'],['B','B型']],tk:'雀蜂 秋葉原 地下ライブ ◆ 今夜決行 ◆ 罰金十八枚 記録更新 ◆ '},
+ryusei:{g:'道',kn:'リュウセイ',aj:'街道の僧',ja:'急がぬ者が、いちばん遠くへ行く。',
+h:['Aos trinta anos, Ryūsei era o piloto mais rápido do Japão e não se lembrava de nenhuma estrada. Deixou os troféus em um templo de Shinjuku e ficou para varrer o pátio.','O sino do templo tocava toda noite para embalar uma coisa que dormia debaixo da terra. Quando os trilhos se abriram, o sino se calou. Aos setenta, o monge voltou para a moto. Diz que a cidade só vai descansar quando alguém aprender a chegar sem pressa.'],
+q:['七転び八起き。','Cair sete vezes, levantar oito.'],d:[['70 anos','七十歳'],['Monge andarilho','旅の僧'],['A estrada','旅の途中'],['AB','AB型']],tk:'新宿の古寺 鐘鳴らず ◆ 夜明けまで あと少し ◆ 安全運転 ◆ '},
+kabuto:{g:'兜',kn:'カブトライダー',aj:'蒼い風',ja:'仮面の下を、知る者はいない。',
+h:['O primeiro chamado veio de um ônibus preso no meio da ponte. Antes da polícia chegou alguém de cachecol azul, abriu a porta com as mãos e foi embora. Os passageiros só se lembram da turbina girando no cinto.','O cinto traz o número de série de um laboratório militar que não existe mais, o mesmo que fabricou o Android 009K. Os arquivos falam em nove máquinas e um voluntário. As máquinas obedeceram. O voluntário fugiu na última noite.'],
+q:['助けを呼ぶ声が聞こえた。','Ouvi alguém pedir socorro.'],d:[['Desconhecida','不明'],['Herói mascarado','仮面のヒーロー'],['Desconhecida','不明'],['Desconhecido','不明']],tk:'蒼い仮面 湾岸に出現 ◆ 正体不明 ◆ 目撃情報 求む ◆ '}};
+{const L=$('cwL'),D=$('cwD'),A=$('cwA'),im=A.querySelector('img'),tb=[$('cwt0'),$('cwt1')],SJ=['最高速','加速','操作','ターボ','耐久'];let cw=0,tab=0,sc=0;
+L.innerHTML=HEROES.map((h,i)=>`<button role="radio" data-i="${i}" aria-label="${CREW[h].n}" style="--c:${CREW[h].k}"><img src="${h}.webp" alt="" width="420" height="420"><i lang="ja">${DOS[h].g}</i><span>${CREW[h].n}<small lang="ja">${DOS[h].kn}</small></span></button>`).join('');
+const setTab=t=>{tab=t;tb.forEach((b,i)=>{b.setAttribute('aria-selected',i==t);b.tabIndex=i==t?0:-1;$('cwp'+i).hidden=i!=t})},
+// o nome aparece em katakana embaralhado e se resolve em letras latinas
+spell=(el,to,src)=>{clearInterval(sc);el.setAttribute('aria-label',to);if(RM){el.textContent=to;return}let n=0;const f=()=>{el.textContent=[...to].map((c,i)=>i<n||c==' '?c:src[Math.random()*src.length|0]).join('').slice(0,n+3);if(n++>=to.length)clearInterval(sc)};f();sc=setInterval(f,38)},
+pickW=(i,foc)=>{cw=i;const h=HEROES[i],c=CREW[h],o=DOS[h],w=$('crew'),q=s=>D.querySelector(s);w.style.setProperty('--k',c.k);mark1(L,i);
+const f=document.createElement('template');f.innerHTML=c.full;const g=f.content.firstChild;im.style.visibility='hidden';im.alt=g.alt;im.src=g.getAttribute('src');im.decode().catch(()=>{}).then(()=>{if(cw!=i)return;im.style.visibility='';w.classList.remove('sw');void w.offsetWidth;w.classList.add('sw')});
+const b=A.querySelector('b');b.textContent=o.kn;b.style.setProperty('--n',o.kn.length);q('.al span').textContent=o.aj;q('.al b').textContent=c.ap;q('h3').className=c.n.length>8?'lg':'';spell(q('h3'),c.n,o.kn);q('.ja').textContent=o.ja;
+$('cwp0').innerHTML=o.h.map(p=>`<p>${p}</p>`).join('')+`<p class="qt"><span lang="ja">「${o.q[0]}」</span>${o.q[1]}</p>`;
+$('cwp1').innerHTML='<dl>'+[['Idade','年齢'],['Ofício','職業'],['Base','拠点'],['Tipo sanguíneo','血液型']].map(([n,j],k)=>`<div><dt>${n}<span lang="ja">${j}</span></dt><dd>${o.d[k][0]}<span lang="ja">${o.d[k][1]}</span></dd></div>`).join('')+'</dl>'+STN.map(([k,n,m],j)=>`<div class="bar"><span>${n}<small lang="ja">${SJ[j]}</small></span><i style="--v:${clamp(Math.round(5+((c.st[k]??1)-1)*m),1,10)*10}%"></i></div>`).join('')+`<p class="how">${c.how}</p><p class="cred">Corpos 3D do Kenji, do Ryūsei, da Yuki, do Goro, da Akemi, do Kabuto Rider e do Enma: modelo base gerado com Meshy AI, licença CC BY 4.0, adaptado para este jogo.</p>`;
+$('cwT').firstChild.textContent=('ネオ東京 2088 ◆ '+o.tk).repeat(8);D.scrollTop=0;$('crew').scrollTop=0;if(foc)L.children[i].focus()},
+go=(s,foc)=>{pickW((cw+s+6)%6,foc);sfx.ui()};
+L.onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.i!=cw){pickW(+b.dataset.i);sfx.ui()}};
+$('cwB').onclick=e=>{const b=e.target.closest('button');if(b){setTab(tb.indexOf(b));sfx.ui()}};
+$('crew').addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!s)return;const inL=L.contains(e.target),side=e.key=='ArrowRight'||e.key=='ArrowLeft';if(side&&tb.includes(e.target)){e.preventDefault();e.stopPropagation();setTab(1-tab);tb[tab].focus();sfx.ui()}else if(inL||side){e.preventDefault();e.stopPropagation();go(s,inL)}});
+// arrastar a imagem para o lado troca o piloto
+let x0=null;A.onpointerdown=e=>x0=e.clientX;A.onpointerup=e=>{const d=e.clientX-x0;if(x0!=null&&Math.abs(d)>45)go(d<0?1:-1);x0=null};A.onpointercancel=()=>x0=null;im.draggable=false;
+setTab(0);$('crewB').onclick=()=>{$('crew').hidden=false;pickW(cw);L.children[cw].focus()};$('crewX').onclick=()=>{$('crew').hidden=true;$('crewB').focus()}}
 const pause=()=>{if(mode=='race'){show('pause');cur1($('resume'));document.activeElement?.blur?.();$('diag').textContent=diag()}};let wasP;$('pz').onclick=pause;$('resume').onclick=()=>show('race');
 $('snd').onclick=()=>setMute(!mute);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();ac&&ac.suspend()}else ac&&ac.resume()});
